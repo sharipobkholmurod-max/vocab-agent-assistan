@@ -44,7 +44,7 @@ export default function App() {
     setSteps(INITIAL_STEPS.map((s, idx) => ({ ...s, status: idx === 0 ? "running" : "idle" })));
 
     try {
-      // FIXED FOR DEPLOYMENT: Changed from http://localhost:3007/api/analyze to relative path
+      // PRODUCTION CONFIG: Using relative URL pathing for unified cluster routing
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -59,9 +59,9 @@ export default function App() {
         id: crypto.randomUUID(),
         word: data.word,
         phonetic: data.phonetic,
-        partOfSpeech: data.partOfSpeech,
+        partOfSpeech: data.meanings?.[0]?.partOfSpeech || data.partOfSpeech || "noun",
         meaning: data.meaning,
-        example: data.example,
+        example: data.example || "No example available.",
         translation: data.translation,
         rawFormat: `Word: ${data.word}\nMeaning: ${data.meaning}`,
         timestamp: Date.now(),
