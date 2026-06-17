@@ -1,0 +1,6 @@
+{
+  "name": "AI Agent Vocabulary Assistant",
+  "description": "An automated AI agent workflow that processes English words with phonetic symbols, parts of speech, Chinese definitions, and news-style example sentences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
